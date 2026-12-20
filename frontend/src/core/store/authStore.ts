@@ -1,12 +1,22 @@
 import { useSyncExternalStore } from 'react';
 
-interface AuthState {
-  isAuthenticated: boolean;
+export type UserRole = 'user' | 'author' | 'admin';
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  name: string;
+  role: UserRole;
 }
 
-let authState: AuthState = {
-  isAuthenticated: false,
-};
+export type AuthStatus = 'unknown' | 'authenticated' | 'anonymous';
+
+export interface AuthState {
+  status: AuthStatus;
+  user: AuthUser | null;
+}
+
+let authState: AuthState = { status: 'unknown', user: null };
 
 const listeners = new Set<() => void>();
 
@@ -33,17 +43,18 @@ function setAuthState(newState: AuthState): void {
 export const authStore = {
   getState: getSnapshot,
 
-  setAuthenticated(isAuthenticated: boolean): void {
-    setAuthState({ isAuthenticated });
+  setSession(user: AuthUser): void {
+    setAuthState({ status: 'authenticated', user });
   },
 
-  reset(): void {
-    setAuthState({ isAuthenticated: false });
+  clearSession(): void {
+    if (authState.status === 'anonymous') return;
+    setAuthState({ status: 'anonymous', user: null });
   },
 
   subscribe,
 };
 
 export function useAuthStore(): AuthState {
-  return useSyncExternalStore(subscribe, getSnapshot);
+  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }
