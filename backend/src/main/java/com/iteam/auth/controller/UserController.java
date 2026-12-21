@@ -14,6 +14,9 @@ import org.springframework.web.bind.annotation.*;
 import com.iteam.auth.dto.LoginRequest;
 import com.iteam.auth.dto.LoginResponse;
 
+import com.iteam.auth.dto.CurrentUserResponse;
+import org.springframework.security.core.Authentication;
+
 @RestController
 @RequestMapping("/auth")
 public class UserController {
@@ -54,6 +57,24 @@ public class UserController {
         LoginResponse response = new LoginResponse(
                 token,
                 "Bearer"
+        );
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<CurrentUserResponse> getCurrentUser(
+            Authentication authentication
+    ) {
+        Long userId = (Long) authentication.getPrincipal();
+
+        User user = userService.getCurrentUser(userId);
+
+        CurrentUserResponse response = new CurrentUserResponse(
+                user.getId(),
+                user.getUsername(),
+                user.getEmail(),
+                user.getRole()
         );
 
         return ResponseEntity.ok(response);
