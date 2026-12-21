@@ -7,6 +7,14 @@ import { LoginPage } from '../../features/auth/pages/LoginPage';
 import { RegisterPage } from '../../features/auth/pages/RegisterPage';
 import { DashboardPage } from '../../features/dashboard/pages/DashboardPage';
 import { ProfilePage } from '../../features/profile/pages/ProfilePage';
+import { SetupPage } from '../../features/interview/pages/SetupPage';
+import { SessionPage } from '../../features/interview/pages/SessionPage';
+import { ResultPage } from '../../features/interview/pages/ResultPage';
+import { HistoryPage } from '../../features/interview/pages/HistoryPage';
+import { QuestionsListPage } from '../../features/questions/pages/QuestionsListPage';
+import { QuestionDetailPage } from '../../features/questions/pages/QuestionDetailPage';
+import { LearningPage } from '../../features/questions/pages/LearningPage';
+import { ProgressPage } from '../../features/progress/pages/ProgressPage';
 import { PlaceholderPage } from '../../shared/components/PlaceholderPage';
 
 export function AppRouter() {
@@ -22,6 +30,17 @@ export function AppRouter() {
           <Route element={<AppLayout />}>
             <Route index element={<DashboardPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+
+            <Route path="/interviews" element={<SetupPage />} />
+            <Route path="/interviews/session" element={<SessionPage />} />
+            <Route path="/interviews/history" element={<HistoryPage />} />
+            <Route path="/interviews/result/:id" element={<ResultPage />} />
+
+            <Route path="/questions" element={<QuestionsListPage />} />
+            <Route path="/questions/learning" element={<LearningPage />} />
+            <Route path="/questions/:id" element={<QuestionDetailPage />} />
+
+            <Route path="/progress" element={<ProgressPage />} />
 
             <Route element={<ProtectedRoute roles={['admin']} />}>
               <Route path="/admin/*" element={<PlaceholderPage title="Панель администратора" />} />
