@@ -10,4 +10,6 @@ if (import.meta.env.PROD && /^http:\/\//i.test(apiBaseUrl)) {
 export const env = {
   apiBaseUrl,
   isAbsoluteApiBaseUrl: /^https?:\/\//i.test(apiBaseUrl),
+  // Демо-режим включён по умолчанию в dev. Для реального API задайте VITE_USE_MOCK_DATA=false.
+  useMockData: !import.meta.env.PROD && import.meta.env.VITE_USE_MOCK_DATA !== 'false',
 } as const;

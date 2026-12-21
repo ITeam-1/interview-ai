@@ -1,12 +1,7 @@
-import './App.css';
+import { AppRouter } from './app/router';
 
 function App() {
-  return (
-    <main className="app-placeholder">
-      <h1>InterviewAI</h1>
-      <p>Базовая инфраструктура приложения подключена.</p>
-    </main>
-  );
+  return <AppRouter />;
 }
 
 export default App;
