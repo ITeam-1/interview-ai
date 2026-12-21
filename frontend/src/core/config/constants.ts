@@ -1,1 +1,1 @@
-﻿export const APP_NAME = 'ITeam';
+﻿export const APP_NAME = 'InterviewAI';
