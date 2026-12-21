@@ -1,3 +1,16 @@
 spring:
   application:
-    name: demo
+    name: interview-ai
+
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:4000}/${POSTGRES_DB:interview_ai}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
