@@ -11,6 +11,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.iteam.auth.dto.LoginRequest;
+import com.iteam.auth.dto.LoginResponse;
+
 @RestController
 @RequestMapping("/auth")
 public class UserController {
@@ -36,5 +39,23 @@ public class UserController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(
+            @Valid @RequestBody LoginRequest request
+    ) {
+        String token = userService.loginUser(
+                request.email(),
+                request.password()
+        );
+
+        LoginResponse response = new LoginResponse(
+                token,
+                "Bearer"
+        );
+
+        return ResponseEntity.ok(response);
     }
 }
