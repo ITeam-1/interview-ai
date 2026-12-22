@@ -33,15 +33,17 @@ public class UserController {
     ) {
         User user = userService.registerUser(request);
 
+        String token = userService.generateToken(user);
+
         RegisterResponse response = new RegisterResponse(
                 user.getId(),
                 user.getUsername(),
-                user.getEmail()
+                user.getEmail(),
+                token,
+                "Bearer"
         );
 
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
 

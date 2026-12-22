@@ -85,4 +85,8 @@ public class UserService {
                         new IllegalArgumentException("User not found")
                 );
     }
+
+    public String generateToken(User user) {
+        return jwtService.generateToken(user.getId(), user.getEmail());
+    }
 }
